@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-125932-348E-MekeraSomerYesilNilpotentAdjacency",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $R$ be an associative ring with noncommutative multiplication. A multiplicative identity is optional. The vertices of its annihilator digraph $\\overrightarrow{\\mathrm{AG}}(R)$ are the nonzero elements $z$ for which some $t\\ne 0$ in $R$ satisfies $zt=0$ or $tz=0$.\n\nFor distinct vertices $x,y$, there is an arc $x\\to y$ if and only if some $t\\in R$ satisfies\n$$\nt(xy)=0,\\quad tx\\ne 0,\\quad ty\\ne 0.\n$$\nor some $t\\in R$ satisfies\n$$\n(xy)t=0,\\quad xt\\ne 0,\\quad yt\\ne 0.\n$$\n\nMust every pair of distinct nonzero nilpotent elements $x,y$ be adjacent, meaning that at least one of the arcs $x\\to y$ and $y\\to x$ exists?",
+          "title": "Mekera, Somer and Yeşil’s question on nilpotent adjacency in annihilator digraphs",
+          "value": "The question tests whether nilpotence alone forces adjacency between distinct nonzero vertices under the one-sided annihilator conditions of Definition 4.1."
+        },
+        "zh": {
+          "statement": "设 $R$ 为乘法非交换的结合环，允许没有乘法单位元。其湮灭子有向图 $\\overrightarrow{\\mathrm{AG}}(R)$ 的顶点为具有非零单侧湮灭元的非零元素 $z$，即存在 $R$ 中的 $t\\ne 0$，使 $zt=0$ 或 $tz=0$。\n\n对不同的顶点 $x,y$，存在弧 $x\\to y$ 当且仅当存在 $t\\in R$ 满足\n$$\nt(xy)=0,\\quad tx\\ne 0,\\quad ty\\ne 0.\n$$\n或存在 $t\\in R$ 满足\n$$\n(xy)t=0,\\quad xt\\ne 0,\\quad yt\\ne 0.\n$$\n\n任意两个不同的非零幂零元素 $x,y$ 是否必定相邻，即弧 $x\\to y$ 和 $y\\to x$ 中至少有一条存在？",
+          "title": "Mekera、Somer 和 Yeşil 关于湮灭子有向图中幂零元素相邻性的问题",
+          "value": "这个问题检验在定义 4.1 的单侧湮灭子条件下，幂零性是否足以保证不同非零顶点相邻。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rasie Mekera",
+          "Defne Somer",
+          "Didem Yeşil"
+        ],
+        "locator": "§7 (Conclusion), p. 17, second paragraph, the question beginning “determine whether two distinct nonzero nilpotent elements”.",
+        "path": "README.md",
+        "prior_credit": "Mekera, Somer and Yeşil posed the question and defined the annihilator digraph. The cited TrureTuring certificate gives a counterexample using the two opposite off-diagonal matrix units over the binary field and excludes both arc directions.",
+        "revision": "161b5bb590b599a263f1cfee885cd6dca0f2574f",
+        "sha256": "ce2f7720e61709a3e9dbe99451de60c1898853c9e0d8b70e82f2fe503eacad8a"
+      },
+      "state": "preparing",
+      "target_digest": "d42ece0b8ad192940d3b9d015f54a40506b49461592ec9608166dcbdcaa85dc3"
+    }
+  }
 }
