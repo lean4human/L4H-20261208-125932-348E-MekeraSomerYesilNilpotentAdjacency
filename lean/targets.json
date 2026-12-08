@@ -24,6 +24,30 @@
           "value": "这个问题检验在定义 4.1 的单侧湮灭子条件下，幂零性是否足以保证不同非零顶点相邻。"
         }
       },
+      "review": {
+        "boundary_cases": "Index zero encodes exponent one. Nonzero endpoints exclude this vanishing case. Vertex witnesses may be the endpoint itself, and arc witnesses are automatically nonzero. Simple digraphs exclude loops.",
+        "correspondence": {
+          "conclusion": "At least one of the ordered arcs x to y and y to x exists.",
+          "correspondence": "Each set difference expands into one annihilation equation and two same-side nonvanishing conditions with a common witness. A positive nilpotence power is represented at its index minus one. The last nonzero power supplies vertex membership. Interchanging the endpoints gives the other ordered arc.",
+          "definitions": "Section 2 defines nilpotence, zero divisors and left and right annihilators. Definition 4.1 gives Z(R) without zero as vertices and uses the difference from the union of same-side endpoint annihilators for each ordered arc.",
+          "hypotheses": "R is an associative noncommutative ring. Both endpoints are nonzero, distinct and separately nilpotent.",
+          "reviewer": "site-review-w12CM_58sZN4yTP0ol2EAMVSqX0rmwkgl8hU6gQoZlw",
+          "scope": "The target is the nilpotent adjacency clause. Section 7 also poses graph equality and inclusion classifications, a full-matrix equality question, an ordered arc rank criterion, and endpoint preservation. Those have separate conclusions.",
+          "source_statement": "arXiv:2608.09243v2, Section 7, p. 17, second paragraph, the clause beginning “determine whether two distinct nonzero nilpotent elements”. The same clause appears in v1."
+        },
+        "dependencies": "The target uses Mathlib.Algebra.Ring.Defs. The later disproof uses the pinned TrureTuring declaration D5.S0.Certificates.Algebra.MekeraNilpotentAdjacencyRefutation.result and a Lean proof equating the positive-power definitions.",
+        "domains": "The frozen target quantifies carriers in Type 0 with Mathlib NonUnitalRing. It allows arbitrary infinite carriers within that universe and both unital and nonunital examples. The unital M_2(F_2) counterexample already settles the ordinary mathematical question.",
+        "evidence": {
+          "audit_sha256": "32d723850d88001786ee93f444a4af751e2b24e9fe196f885fe0a03f376bb203",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8445201c4598f77d3ff1caf3f8fdfe21cbe59cde7bee6ffad55dc38b52be7879"
+        },
+        "nonvacuity": "The opposite off-diagonal matrix units in M_2(F_2) are distinct, nonzero, square zero and have unequal ordered products. Associativity and the matrix-unit identities rule out both kinds of witness in both directions.",
+        "preparer": "site-publication-161b5bb590b599a263f1cfee885cd6dca0f2574f",
+        "reviewer": "site-review-w12CM_58sZN4yTP0ol2EAMVSqX0rmwkgl8hU6gQoZlw",
+        "source_sha256": "ce2f7720e61709a3e9dbe99451de60c1898853c9e0d8b70e82f2fe503eacad8a",
+        "target_digest": "d42ece0b8ad192940d3b9d015f54a40506b49461592ec9608166dcbdcaa85dc3"
+      },
       "source": {
         "authors": [
           "Rasie Mekera",
@@ -36,7 +60,7 @@
         "revision": "161b5bb590b599a263f1cfee885cd6dca0f2574f",
         "sha256": "ce2f7720e61709a3e9dbe99451de60c1898853c9e0d8b70e82f2fe503eacad8a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d42ece0b8ad192940d3b9d015f54a40506b49461592ec9608166dcbdcaa85dc3"
     }
   }
