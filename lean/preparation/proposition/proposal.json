@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $R$ be an associative ring with noncommutative multiplication. A multiplicative identity is optional.",
+      "id": "ring-domain",
+      "lean_fragment": "∀ (R : Type) [NonUnitalRing R],\n    (¬ (∀ r s : R, r * s = s * r)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "are the nonzero elements $z$ for which some $t\\ne 0$ in $R$ satisfies $zt=0$ or $tz=0$.",
+      "id": "graph-vertices",
+      "lean_fragment": "x ≠ 0 ∧ ∃ t : R, t ≠ 0 ∧ (x * t = 0 ∨ t * x = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "t(xy)=0,\\quad tx\\ne 0,\\quad ty\\ne 0.",
+      "id": "left-arc-witness",
+      "lean_fragment": "(∃ t : R, t * (x * y) = 0 ∧ t * x ≠ 0 ∧ t * y ≠ 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(xy)t=0,\\quad xt\\ne 0,\\quad yt\\ne 0.",
+      "id": "right-arc-witness",
+      "lean_fragment": "(∃ t : R, (x * y) * t = 0 ∧ x * t ≠ 0 ∧ y * t ≠ 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An element $x$ is nilpotent if $x^m=0$ for some integer $m\\ge 1$. The exponents for the two elements may differ.",
+      "id": "positive-nilpotence",
+      "lean_fragment": "  | 0 => x\n  | n + 1 => mekeraPositivePower x n * x\n\ndef mekeraNilpotent {R : Type*} [Mul R] [Zero R] (x : R) : Prop :=\n  ∃ n : ℕ, mekeraPositivePower x n = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must every pair of distinct nonzero nilpotent elements $x,y$ be adjacent, meaning that at least one of the arcs $x\\to y$ and $y\\to x$ exists?",
+      "id": "adjacency",
+      "lean_fragment": "∀ x y : R, x ≠ y → x ≠ 0 → y ≠ 0 →\n      mekeraNilpotent x → mekeraNilpotent y → mekeraArc x y ∨ mekeraArc y x",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-161b5bb590b599a263f1cfee885cd6dca0f2574f",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target states the affirmative answer for all distinct nonzero nilpotent pairs. Definition 4.1 is expanded into the left and right witness conditions for each ordered arc.",
+      "credit": "Rasie Mekera, Defne Somer and Didem Yeşil posed the question in arXiv:2608.09243v1 on 10 August 2026 and retained it in v2, Section 7, page 17, on 11 August 2026. TrureTuring PR 35271 gives the later Lean counterexample and excludes both arc directions. Earlier priority of the counterexample is unverified.",
+      "motivation": "Section 7 asks whether individual nilpotence forces adjacency in the annihilator digraph of a noncommutative ring.",
+      "statement": "Let $R$ be an associative ring with noncommutative multiplication. A multiplicative identity is optional. The vertices of its annihilator digraph $\\overrightarrow{\\mathrm{AG}}(R)$ are the nonzero elements $z$ for which some $t\\ne 0$ in $R$ satisfies $zt=0$ or $tz=0$.\n\nFor distinct vertices $x,y$, there is an arc $x\\to y$ if and only if some $t\\in R$ satisfies\n$$\nt(xy)=0,\\quad tx\\ne 0,\\quad ty\\ne 0.\n$$\nor some $t\\in R$ satisfies\n$$\n(xy)t=0,\\quad xt\\ne 0,\\quad yt\\ne 0.\n$$\n\nMust every pair of distinct nonzero nilpotent elements $x,y$ be adjacent, meaning that at least one of the arcs $x\\to y$ and $y\\to x$ exists?",
+      "title": "Mekera, Somer and Yeşil’s question on nilpotent adjacency in annihilator digraphs"
+    },
+    "zh": {
+      "contribution": "冻结目标陈述原问题的肯定答案，按照定义 4.1 将两个有序弧分别展开成左右湮灭见证条件。",
+      "credit": "Rasie Mekera、Defne Somer 和 Didem Yeşil 在 2026 年 8 月 10 日的 arXiv:2608.09243v1 提出此问，8 月 11 日的 v2 第 7 节第 17 页保留此问。TrureTuring PR 35271 随后给出 Lean 反例并排除两个弧方向。反例的更早优先权待考。",
+      "motivation": "第 7 节询问非交换环中两个不同的非零元素各自幂零时，是否足以保证它们在湮灭子有向图中相邻。",
+      "statement": "设 $R$ 为乘法非交换的结合环，允许没有乘法单位元。其湮灭子有向图 $\\overrightarrow{\\mathrm{AG}}(R)$ 的顶点为具有非零单侧湮灭元的非零元素 $z$，即存在 $R$ 中的 $t\\ne 0$，使 $zt=0$ 或 $tz=0$。\n\n对不同的顶点 $x,y$，存在弧 $x\\to y$ 当且仅当存在 $t\\in R$ 满足\n$$\nt(xy)=0,\\quad tx\\ne 0,\\quad ty\\ne 0.\n$$\n或存在 $t\\in R$ 满足\n$$\n(xy)t=0,\\quad xt\\ne 0,\\quad yt\\ne 0.\n$$\n\n任意两个不同的非零幂零元素 $x,y$ 是否必定相邻，即弧 $x\\to y$ 和 $y\\to x$ 中至少有一条存在？",
+      "title": "Mekera、Somer 和 Yeşil 关于湮灭子有向图中幂零元素相邻性的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-125932-348E-MekeraSomerYesilNilpotentAdjacency",
+  "review_scope": {
+    "boundary_cases": "Index zero encodes exponent one. Nonzero endpoints exclude this vanishing case. Vertex witnesses may be the endpoint itself, and arc witnesses are automatically nonzero. Simple digraphs exclude loops.",
+    "correspondence": {
+      "conclusion": "At least one of the ordered arcs x to y and y to x exists.",
+      "correspondence": "Each set difference expands into one annihilation equation and two same-side nonvanishing conditions with a common witness. A positive nilpotence power is represented at its index minus one. The last nonzero power supplies vertex membership. Interchanging the endpoints gives the other ordered arc.",
+      "definitions": "Section 2 defines nilpotence, zero divisors and left and right annihilators. Definition 4.1 gives Z(R) without zero as vertices and uses the difference from the union of same-side endpoint annihilators for each ordered arc.",
+      "hypotheses": "R is an associative noncommutative ring. Both endpoints are nonzero, distinct and separately nilpotent.",
+      "reviewer": "site-review-w12CM_58sZN4yTP0ol2EAMVSqX0rmwkgl8hU6gQoZlw",
+      "scope": "The target is the nilpotent adjacency clause. Section 7 also poses graph equality and inclusion classifications, a full-matrix equality question, an ordered arc rank criterion, and endpoint preservation. Those have separate conclusions.",
+      "source_statement": "arXiv:2608.09243v2, Section 7, p. 17, second paragraph, the clause beginning “determine whether two distinct nonzero nilpotent elements”. The same clause appears in v1."
+    },
+    "dependencies": "The target uses Mathlib.Algebra.Ring.Defs. The later disproof uses the pinned TrureTuring declaration D5.S0.Certificates.Algebra.MekeraNilpotentAdjacencyRefutation.result and a Lean proof equating the positive-power definitions.",
+    "domains": "The frozen target quantifies carriers in Type 0 with Mathlib NonUnitalRing. It allows arbitrary infinite carriers within that universe and both unital and nonunital examples. The unital M_2(F_2) counterexample already settles the ordinary mathematical question.",
+    "nonvacuity": "The opposite off-diagonal matrix units in M_2(F_2) are distinct, nonzero, square zero and have unequal ordered products. Associativity and the matrix-unit identities rule out both kinds of witness in both directions.",
+    "preparer": "site-publication-161b5bb590b599a263f1cfee885cd6dca0f2574f",
+    "reviewer": "site-review-w12CM_58sZN4yTP0ol2EAMVSqX0rmwkgl8hU6gQoZlw",
+    "source_sha256": "ce2f7720e61709a3e9dbe99451de60c1898853c9e0d8b70e82f2fe503eacad8a",
+    "target_digest": "d42ece0b8ad192940d3b9d015f54a40506b49461592ec9608166dcbdcaa85dc3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rasie Mekera",
+      "Defne Somer",
+      "Didem Yeşil"
+    ],
+    "locator": "§7 (Conclusion), p. 17, second paragraph, the question beginning “determine whether two distinct nonzero nilpotent elements”.",
+    "path": "README.md",
+    "prior_credit": "Mekera, Somer and Yeşil posed the question and defined the annihilator digraph. The cited TrureTuring certificate gives a counterexample using the two opposite off-diagonal matrix units over the binary field and excludes both arc directions.",
+    "revision": "161b5bb590b599a263f1cfee885cd6dca0f2574f",
+    "sha256": "ce2f7720e61709a3e9dbe99451de60c1898853c9e0d8b70e82f2fe503eacad8a"
+  },
+  "source_digest": "ce2f7720e61709a3e9dbe99451de60c1898853c9e0d8b70e82f2fe503eacad8a",
+  "sources": {
+    "README.md": {
+      "sha256": "ce2f7720e61709a3e9dbe99451de60c1898853c9e0d8b70e82f2fe503eacad8a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Ring.Defs\n\n/-- Index n represents exponent n + 1, so only multiplication is used. -/\ndef mekeraPositivePower {R : Type*} [Mul R] (x : R) : ℕ → R\n  | 0 => x\n  | n + 1 => mekeraPositivePower x n * x\n\ndef mekeraNilpotent {R : Type*} [Mul R] [Zero R] (x : R) : Prop :=\n  ∃ n : ℕ, mekeraPositivePower x n = 0\n\ndef mekeraVertex {R : Type*} [Mul R] [Zero R] (x : R) : Prop :=\n  x ≠ 0 ∧ ∃ t : R, t ≠ 0 ∧ (x * t = 0 ∨ t * x = 0)\n\n/-- The ordered arc of the annihilator digraph in Definition 4.1. -/\ndef mekeraArc {R : Type*} [Mul R] [Zero R] (x y : R) : Prop :=\n  mekeraVertex x ∧ mekeraVertex y ∧ x ≠ y ∧\n    ((∃ t : R, t * (x * y) = 0 ∧ t * x ≠ 0 ∧ t * y ≠ 0) ∨\n      (∃ t : R, (x * y) * t = 0 ∧ x * t ≠ 0 ∧ y * t ≠ 0))\n\ndef wishpool_target_prop : Prop :=\n  ∀ (R : Type) [NonUnitalRing R],\n    (¬ (∀ r s : R, r * s = s * r)) →\n    ∀ x y : R, x ≠ y → x ≠ 0 → y ≠ 0 →\n      mekeraNilpotent x → mekeraNilpotent y → mekeraArc x y ∨ mekeraArc y x\n",
+    "state": "preparing",
+    "target_digest": "d42ece0b8ad192940d3b9d015f54a40506b49461592ec9608166dcbdcaa85dc3"
+  },
+  "target_id": "proposition"
+}

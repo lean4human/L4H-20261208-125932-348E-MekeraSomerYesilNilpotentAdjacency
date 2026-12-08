@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "There is no characteristic, cardinality or identity premise. The Type 0 carrier convention is explicit in the manuscript.",
+      "clause": "ring-domain",
+      "conclusion": "Each admissible ring is subject to the same universal adjacency test.",
+      "definitions": "NonUnitalRing supplies an additive group, distributivity, associative multiplication and absorbing zero. A unital Ring supplies this structure.",
+      "dependencies": "Section 2 uses rings and semigroups with zero. Section 7 expressly requests a noncommutative ring. Mathlib supplies NonUnitalRing.",
+      "hypotheses": "The negated universal commutativity condition imposes precisely noncommutativity.",
+      "nonvacuity": "The two opposite off-diagonal units in the unital M_2(F_2) have distinct ordered products.",
+      "quantifiers": "The affirmative assertion ranges over every ring carrier in Type 0 with a NonUnitalRing instance and noncommutative multiplication.",
+      "scope_and_credit": "The finite unital counterexample refutes the ordinary mathematical question even under a unital convention. The authors of the source posed the question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A witness may equal its endpoint. Zero is excluded from the vertices, even if it has a nonzero annihilator.",
+      "clause": "graph-vertices",
+      "conclusion": "The arc definition uses the vertex predicate for each endpoint.",
+      "definitions": "This expands Z(R) minus zero using the left-or-right zero divisor convention.",
+      "dependencies": "Section 2 defines Z(R) and Section 4 Definition 4.1 sets the vertex set to Z(R) without zero.",
+      "hypotheses": "Both the candidate and the witness are nonzero, and a witness on either side suffices.",
+      "nonvacuity": "Each opposite matrix unit witnesses its own vertex membership because its square vanishes.",
+      "quantifiers": "For each vertex candidate, the annihilator witness is existential and may depend on the element.",
+      "scope_and_credit": "The formal vertex predicate uses the paper’s union of left and right zero divisors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint nonzero products already force t to be nonzero. The test also applies when xy is zero.",
+      "clause": "left-arc-witness",
+      "conclusion": "This condition supplies the first alternative for an arc x to y.",
+      "definitions": "The three tests expand the left annihilator of xy minus the union of the left annihilators of x and y.",
+      "dependencies": "Definition 4.1 and the Section 2 definition of the left annihilator match the three tests.",
+      "hypotheses": "The witness left-annihilates the ordered product and both left endpoint products are nonzero.",
+      "nonvacuity": "For opposite matrix units, (AB)A=A forces tA=0 if t(AB)=0. The reverse uses (BA)B=B.",
+      "quantifiers": "For the ordered pair x,y the left alternative requires one witness t in the same ring.",
+      "scope_and_credit": "The same-side exclusions and product order are part of the authors’ arc definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Either side can witness an arc, and each side uses a witness satisfying all three tests together. Zero cannot satisfy the nonzero endpoint tests.",
+      "clause": "right-arc-witness",
+      "conclusion": "This condition supplies the second alternative for an arc x to y.",
+      "definitions": "The three tests expand the right annihilator of xy minus the union of the right annihilators of x and y.",
+      "dependencies": "Definition 4.1 and the Section 2 definition of the right annihilator match the three tests.",
+      "hypotheses": "The witness right-annihilates the ordered product and both right endpoint products are nonzero.",
+      "nonvacuity": "For opposite matrix units, B(AB)=B forces Bt=0 if (AB)t=0. The reverse uses A(BA)=A.",
+      "quantifiers": "For the ordered pair x,y the right alternative requires one witness t in the same ring.",
+      "scope_and_credit": "The same-side exclusions and product order are part of the authors’ arc definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero is exponent one, which cannot vanish for a nonzero endpoint. Positive powers are defined without a multiplicative unit.",
+      "clause": "positive-nilpotence",
+      "conclusion": "Each admissible endpoint is a graph vertex, witnessed by its last nonzero power.",
+      "definitions": "Induction on n identifies the recursion with a product of n+1 copies of x.",
+      "dependencies": "The least positive nilpotence exponent is the one used in Section 2. Associativity identifies the last nonzero power as a two-sided witness.",
+      "hypotheses": "The target takes distinct nonzero endpoints each with a positive vanishing power.",
+      "nonvacuity": "Both matrix-unit endpoints use index one, representing exponent two.",
+      "quantifiers": "The two endpoint predicates provide independent existential natural indices.",
+      "scope_and_credit": "The independent positive powers model the Section 7 hypothesis without strengthening it to equal exponents or an ambient nil ring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Either single direction is enough. Empty sets of such pairs impose no adjacency requirement.",
+      "clause": "adjacency",
+      "conclusion": "The frozen proposition is the affirmative answer to the single Section 7 clause. Its literal negation follows from absence of both arcs for one admissible pair.",
+      "definitions": "Adjacency of the distinct vertices means the presence of an arc in at least one direction, with the ordered product reversed in the second branch.",
+      "dependencies": "Section 7 asks the adjacency question for the digraph of Definition 4.1. The two-direction reading uses adjacency in the underlying undirected graph.",
+      "hypotheses": "Distinctness excludes loops. Both endpoints are nonzero and nilpotent. The arc predicate includes vertex membership.",
+      "nonvacuity": "The matrix units meet every premise and both ordered arc alternatives fail.",
+      "quantifiers": "For every admissible ring, the question concerns every pair x,y satisfying the displayed premises.",
+      "scope_and_credit": "Mekera, Somer and Yeşil pose this question in both arXiv versions. TrureTuring PR 35271 provides the later formal counterexample.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8445201c4598f77d3ff1caf3f8fdfe21cbe59cde7bee6ffad55dc38b52be7879",
+  "repository": "lean4human/L4H-20261208-125932-348E-MekeraSomerYesilNilpotentAdjacency",
+  "reviewer_operation": "site-review-w12CM_58sZN4yTP0ol2EAMVSqX0rmwkgl8hU6gQoZlw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The ring structure, noncommutativity, distinct nonzero endpoints, independent positive powers and disjunction of ordered arcs all correspond to the single Section 7 clause. The vertex tests expand Section 2 and Definition 4.1, while the arc tests expand the two same-side set differences with the ordered product. Each admissible endpoint is a vertex by its last nonzero power. Both language versions use the same definitions and point to the cited source. The Type 0 convention is explicit, and the finite unital instance gives a counterexample to the broader mathematical assertion.",
+  "source_digest": "ce2f7720e61709a3e9dbe99451de60c1898853c9e0d8b70e82f2fe503eacad8a",
+  "target_id": "proposition"
+}
